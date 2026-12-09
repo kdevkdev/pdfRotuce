@@ -144,7 +144,7 @@ insert_xml_intext_citations = function(xml_text, d_xmlintext_cites){
   # fill back in latex formulas
   xml_text = stringr::str_replace_all(xml_text, pattern = "========protectedintextcite[:digit:]+========", replacement = \(x) {
 
-    # get index of inline math to get the corresponding row - unfortunate we have to run the regex again but neither stirngr nor stringi seem to provdie group match access in replacement functions
+    # get index of inline citation to get the corresponding row - unfortunate we have to run the regex again but neither stirngr nor stringi seem to provdie group match access in replacement functions
     ind = as.numeric(stringr::str_extract(x, "========protectedintextcite([:digit:]+)========", group = 1))
 
     xml = d_xmlintext_cites[index == ind, xml]
@@ -1129,13 +1129,15 @@ gen_xml_file = function(doc_summar, article_type, xml_meta, xml_references, d_xm
     xml_article_type = tolower(article_type)
   }
 
+  # comment/uncomment below for switching between JATS 1.3/1.4
   header = paste("<?xml version='1.0' encoding='UTF-8'?>",
-                  "<!DOCTYPE article PUBLIC",
-                 "'-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN'",
-                 "'JATS-journalpublishing1-3.dtd'>",
-                 # "'-//NLM//DTD JATS (Z39.96) Article Authoring DTD v1.4 20241031//EN'",
-                 # "'JATS-articleauthoring1-4.dtd'>",
-                  paste0("<article article-type='",xml_article_type, "'"),
+                 "<!DOCTYPE article PUBLIC",
+                 "\"-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN\"",
+                 "\"JATS-journalpublishing1-3.dtd\">",
+                 #"<!DOCTYPE article PUBLIC",
+                 #"-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.4 20241031//EN",
+                 #"JATS-journalpublishing1-4.dtd">,
+                 paste0("<article article-type='",xml_article_type, "'"),
   #"dtd-version='1.4'",
   "dtd-version='1.3'",
   "xml:lang='en'",

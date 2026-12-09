@@ -95,6 +95,20 @@ build <- function(folder, src = "manuscript.docx", meta_csv = "metadata.csv", re
     }
 
 
+    # create build info file  wihth some useful information inside
+    buildinfofilename = paste0(out_path, "/build.info")
+
+    binfodata = data.table(matrix(data = c("date build: ", format(Sys.time(), "%d %B, %Y - %H:%M:%S"),
+                               "package_version: ",  getNamespaceVersion("pdfRotuce"),
+                               "respath_html", respath_html,
+                               "respath_pdf",  respath_pdf,
+                               "outformats", paste(outformats, sep = ",")),
+                      ncol = 2, byrow=T))
+
+    setnames(binfodata, c("name", "value"))
+
+    fwrite(binfodata, file = buildinfofilename)
+
 
     # restore tinytex.clean option
     options(tinytex.clean = bckp_tinytexclean)

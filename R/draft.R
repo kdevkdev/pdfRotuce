@@ -52,6 +52,11 @@ draft <- function(folder, overwrite = "none", article_type = "article", template
   # create info file to indicate in the filname what tempalte and type we copied from
   infofilename = paste0(folder, "/", article_type, "_", template, ".info")
   file.create(infofilename)
-  cat(paste0("date: ", format(Sys.time(), "%d %B, %Y - %H:%M:%S"), "\noverwrite: ", overwrite, "\ntemplate: ", template, "\narticle_type: ", article_type), file = infofilename, append = T)
+  cat(paste0("date draft: ", format(Sys.time(), "%d %B, %Y - %H:%M:%S"),
+             "\noverwrite: ", overwrite,
+             "\ntemplate: ", template,
+             "\narticle_type: ", article_type,
+             "\npackage_vesrion: ",  getNamespaceVersion("pdfRotuce")),
+      file = infofilename, append = T)
 }
 

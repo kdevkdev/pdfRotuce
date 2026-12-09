@@ -797652,3 +797652,1371 @@ INFO [2026-11-05 23:14:09]     TEXT            reduce using rule 3 (emphboldgrou
 INFO [2026-11-05 23:14:09]     LBREAK          reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
 INFO [2026-11-05 23:14:09]     $end            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
 INFO [2026-11-05 23:14:09] 
+INFO [2026-12-09 10:50:10] Created by RLY (https://github.com/systemincloud/rly)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Grammar
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Rule 0     S' -> expressions
+INFO [2026-12-09 10:50:10] Rule 1     expressions -> expression
+INFO [2026-12-09 10:50:10] Rule 2     expressions -> expressions expression
+INFO [2026-12-09 10:50:10] Rule 3     emphboldgroup -> EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10] Rule 4     boldgroup -> BOLD expression BOLD
+INFO [2026-12-09 10:50:10] Rule 5     emphgroup -> EMPH expression EMPH
+INFO [2026-12-09 10:50:10] Rule 6     text -> TEXT
+INFO [2026-12-09 10:50:10] Rule 7     lbreak -> LBREAK
+INFO [2026-12-09 10:50:10] Rule 8     expression -> emphboldgroup
+INFO [2026-12-09 10:50:10] Rule 9     expression -> boldgroup
+INFO [2026-12-09 10:50:10] Rule 10    expression -> emphgroup
+INFO [2026-12-09 10:50:10] Rule 11    expression -> text
+INFO [2026-12-09 10:50:10] Rule 12    expression -> lbreak
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Terminals, with rules where they appear
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] BOLD                 : 4 4
+INFO [2026-12-09 10:50:10] EMPH                 : 5 5
+INFO [2026-12-09 10:50:10] EMPHBOLD             : 3 3
+INFO [2026-12-09 10:50:10] error                : 
+INFO [2026-12-09 10:50:10] LBREAK               : 7
+INFO [2026-12-09 10:50:10] TEXT                 : 6
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Nonterminals, with rules where they appear
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] boldgroup            : 9
+INFO [2026-12-09 10:50:10] emphboldgroup        : 8
+INFO [2026-12-09 10:50:10] emphgroup            : 10
+INFO [2026-12-09 10:50:10] expression           : 1 2 3 4 5
+INFO [2026-12-09 10:50:10] expressions          : 2 0
+INFO [2026-12-09 10:50:10] lbreak               : 12
+INFO [2026-12-09 10:50:10] text                 : 11
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Parsing method: LALR
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 1
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (0) S' -> . expressions
+INFO [2026-12-09 10:50:10]     (1) expressions -> . expression
+INFO [2026-12-09 10:50:10]     (2) expressions -> . expressions expression
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 3
+INFO [2026-12-09 10:50:10]     expressions                    shift and go to state 4
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 2
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> EMPH . expression EMPH
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 14
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 3
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (1) expressions -> expression .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 4
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (0) S' -> expressions .
+INFO [2026-12-09 10:50:10]     (2) expressions -> expressions . expression
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 15
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 5
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (8) expression -> emphboldgroup .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 6
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (12) expression -> lbreak .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (7) lbreak -> LBREAK .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 8
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> BOLD . expression BOLD
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 16
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 9
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (10) expression -> emphgroup .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 10
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (11) expression -> text .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 11
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (6) text -> TEXT .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 12
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> EMPHBOLD . expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 17
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (9) expression -> boldgroup .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 14
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> EMPH expression . EMPH
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 18
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 15
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (2) expressions -> expressions expression .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 16
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> BOLD expression . BOLD
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 19
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 17
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> EMPHBOLD expression . EMPHBOLD
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 20
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 18
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> EMPH expression EMPH .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 19
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> BOLD expression BOLD .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 20
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> EMPHBOLD expression EMPHBOLD .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Created by RLY (https://github.com/systemincloud/rly)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Grammar
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Rule 0     S' -> expressions
+INFO [2026-12-09 10:50:10] Rule 1     expressions -> expression
+INFO [2026-12-09 10:50:10] Rule 2     expressions -> expressions expression
+INFO [2026-12-09 10:50:10] Rule 3     emphboldgroup -> EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10] Rule 4     boldgroup -> BOLD expression BOLD
+INFO [2026-12-09 10:50:10] Rule 5     emphgroup -> EMPH expression EMPH
+INFO [2026-12-09 10:50:10] Rule 6     text -> TEXT
+INFO [2026-12-09 10:50:10] Rule 7     lbreak -> LBREAK
+INFO [2026-12-09 10:50:10] Rule 8     expression -> emphboldgroup
+INFO [2026-12-09 10:50:10] Rule 9     expression -> boldgroup
+INFO [2026-12-09 10:50:10] Rule 10    expression -> emphgroup
+INFO [2026-12-09 10:50:10] Rule 11    expression -> text
+INFO [2026-12-09 10:50:10] Rule 12    expression -> lbreak
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Terminals, with rules where they appear
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] BOLD                 : 4 4
+INFO [2026-12-09 10:50:10] EMPH                 : 5 5
+INFO [2026-12-09 10:50:10] EMPHBOLD             : 3 3
+INFO [2026-12-09 10:50:10] error                : 
+INFO [2026-12-09 10:50:10] LBREAK               : 7
+INFO [2026-12-09 10:50:10] TEXT                 : 6
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Nonterminals, with rules where they appear
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] boldgroup            : 9
+INFO [2026-12-09 10:50:10] emphboldgroup        : 8
+INFO [2026-12-09 10:50:10] emphgroup            : 10
+INFO [2026-12-09 10:50:10] expression           : 1 2 3 4 5
+INFO [2026-12-09 10:50:10] expressions          : 2 0
+INFO [2026-12-09 10:50:10] lbreak               : 12
+INFO [2026-12-09 10:50:10] text                 : 11
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] Parsing method: LALR
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 1
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (0) S' -> . expressions
+INFO [2026-12-09 10:50:10]     (1) expressions -> . expression
+INFO [2026-12-09 10:50:10]     (2) expressions -> . expressions expression
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 3
+INFO [2026-12-09 10:50:10]     expressions                    shift and go to state 4
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 2
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> EMPH . expression EMPH
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 14
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 3
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (1) expressions -> expression .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 4
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (0) S' -> expressions .
+INFO [2026-12-09 10:50:10]     (2) expressions -> expressions . expression
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 15
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 5
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (8) expression -> emphboldgroup .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 6
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (12) expression -> lbreak .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (7) lbreak -> LBREAK .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 8
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> BOLD . expression BOLD
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 16
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 9
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (10) expression -> emphgroup .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 10
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (11) expression -> text .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 11
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (6) text -> TEXT .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 12
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> EMPHBOLD . expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 10:50:10]     (9) expression -> . boldgroup
+INFO [2026-12-09 10:50:10]     (10) expression -> . emphgroup
+INFO [2026-12-09 10:50:10]     (11) expression -> . text
+INFO [2026-12-09 10:50:10]     (12) expression -> . lbreak
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 10:50:10]     (6) text -> . TEXT
+INFO [2026-12-09 10:50:10]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 8
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 2
+INFO [2026-12-09 10:50:10]     TEXT            shift and go to state 11
+INFO [2026-12-09 10:50:10]     LBREAK          shift and go to state 7
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     expression                     shift and go to state 17
+INFO [2026-12-09 10:50:10]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 10:50:10]     lbreak                         shift and go to state 6
+INFO [2026-12-09 10:50:10]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 10:50:10]     text                           shift and go to state 10
+INFO [2026-12-09 10:50:10]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 13
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (9) expression -> boldgroup .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 14
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> EMPH expression . EMPH
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            shift and go to state 18
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 15
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (2) expressions -> expressions expression .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 16
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> BOLD expression . BOLD
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     BOLD            shift and go to state 19
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 17
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> EMPHBOLD expression . EMPHBOLD
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        shift and go to state 20
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 18
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (5) emphgroup -> EMPH expression EMPH .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 19
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (4) boldgroup -> BOLD expression BOLD .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10] state 20
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     (3) emphboldgroup -> EMPHBOLD expression EMPHBOLD .
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 10:50:10]     EMPHBOLD        reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     BOLD            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     EMPH            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     TEXT            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     LBREAK          reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10]     $end            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 10:50:10] 
+INFO [2026-12-09 12:03:58] Created by RLY (https://github.com/systemincloud/rly)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Grammar
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Rule 0     S' -> expressions
+INFO [2026-12-09 12:03:58] Rule 1     expressions -> expression
+INFO [2026-12-09 12:03:58] Rule 2     expressions -> expressions expression
+INFO [2026-12-09 12:03:58] Rule 3     emphboldgroup -> EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58] Rule 4     boldgroup -> BOLD expression BOLD
+INFO [2026-12-09 12:03:58] Rule 5     emphgroup -> EMPH expression EMPH
+INFO [2026-12-09 12:03:58] Rule 6     text -> TEXT
+INFO [2026-12-09 12:03:58] Rule 7     lbreak -> LBREAK
+INFO [2026-12-09 12:03:58] Rule 8     expression -> emphboldgroup
+INFO [2026-12-09 12:03:58] Rule 9     expression -> boldgroup
+INFO [2026-12-09 12:03:58] Rule 10    expression -> emphgroup
+INFO [2026-12-09 12:03:58] Rule 11    expression -> text
+INFO [2026-12-09 12:03:58] Rule 12    expression -> lbreak
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Terminals, with rules where they appear
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] BOLD                 : 4 4
+INFO [2026-12-09 12:03:58] EMPH                 : 5 5
+INFO [2026-12-09 12:03:58] EMPHBOLD             : 3 3
+INFO [2026-12-09 12:03:58] LBREAK               : 7
+INFO [2026-12-09 12:03:58] TEXT                 : 6
+INFO [2026-12-09 12:03:58] error                : 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Nonterminals, with rules where they appear
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] boldgroup            : 9
+INFO [2026-12-09 12:03:58] emphboldgroup        : 8
+INFO [2026-12-09 12:03:58] emphgroup            : 10
+INFO [2026-12-09 12:03:58] expression           : 1 2 3 4 5
+INFO [2026-12-09 12:03:58] expressions          : 2 0
+INFO [2026-12-09 12:03:58] lbreak               : 12
+INFO [2026-12-09 12:03:58] text                 : 11
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Parsing method: LALR
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 1
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (0) S' -> . expressions
+INFO [2026-12-09 12:03:58]     (1) expressions -> . expression
+INFO [2026-12-09 12:03:58]     (2) expressions -> . expressions expression
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 3
+INFO [2026-12-09 12:03:58]     expressions                    shift and go to state 4
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 2
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> EMPH . expression EMPH
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 14
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 3
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (1) expressions -> expression .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 4
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (0) S' -> expressions .
+INFO [2026-12-09 12:03:58]     (2) expressions -> expressions . expression
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 15
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 5
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (8) expression -> emphboldgroup .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 6
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (12) expression -> lbreak .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (7) lbreak -> LBREAK .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 8
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> BOLD . expression BOLD
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 16
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 9
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (10) expression -> emphgroup .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 10
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (11) expression -> text .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 11
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (6) text -> TEXT .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 12
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> EMPHBOLD . expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 17
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (9) expression -> boldgroup .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 14
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> EMPH expression . EMPH
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 18
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 15
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (2) expressions -> expressions expression .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 16
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> BOLD expression . BOLD
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 19
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 17
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> EMPHBOLD expression . EMPHBOLD
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 20
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 18
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> EMPH expression EMPH .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 19
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> BOLD expression BOLD .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 20
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> EMPHBOLD expression EMPHBOLD .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Created by RLY (https://github.com/systemincloud/rly)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Grammar
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Rule 0     S' -> expressions
+INFO [2026-12-09 12:03:58] Rule 1     expressions -> expression
+INFO [2026-12-09 12:03:58] Rule 2     expressions -> expressions expression
+INFO [2026-12-09 12:03:58] Rule 3     emphboldgroup -> EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58] Rule 4     boldgroup -> BOLD expression BOLD
+INFO [2026-12-09 12:03:58] Rule 5     emphgroup -> EMPH expression EMPH
+INFO [2026-12-09 12:03:58] Rule 6     text -> TEXT
+INFO [2026-12-09 12:03:58] Rule 7     lbreak -> LBREAK
+INFO [2026-12-09 12:03:58] Rule 8     expression -> emphboldgroup
+INFO [2026-12-09 12:03:58] Rule 9     expression -> boldgroup
+INFO [2026-12-09 12:03:58] Rule 10    expression -> emphgroup
+INFO [2026-12-09 12:03:58] Rule 11    expression -> text
+INFO [2026-12-09 12:03:58] Rule 12    expression -> lbreak
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Terminals, with rules where they appear
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] BOLD                 : 4 4
+INFO [2026-12-09 12:03:58] EMPH                 : 5 5
+INFO [2026-12-09 12:03:58] EMPHBOLD             : 3 3
+INFO [2026-12-09 12:03:58] LBREAK               : 7
+INFO [2026-12-09 12:03:58] TEXT                 : 6
+INFO [2026-12-09 12:03:58] error                : 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Nonterminals, with rules where they appear
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] boldgroup            : 9
+INFO [2026-12-09 12:03:58] emphboldgroup        : 8
+INFO [2026-12-09 12:03:58] emphgroup            : 10
+INFO [2026-12-09 12:03:58] expression           : 1 2 3 4 5
+INFO [2026-12-09 12:03:58] expressions          : 2 0
+INFO [2026-12-09 12:03:58] lbreak               : 12
+INFO [2026-12-09 12:03:58] text                 : 11
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] Parsing method: LALR
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 1
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (0) S' -> . expressions
+INFO [2026-12-09 12:03:58]     (1) expressions -> . expression
+INFO [2026-12-09 12:03:58]     (2) expressions -> . expressions expression
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 3
+INFO [2026-12-09 12:03:58]     expressions                    shift and go to state 4
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 2
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> EMPH . expression EMPH
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 14
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 3
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (1) expressions -> expression .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 1 (expressions -> expression .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 4
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (0) S' -> expressions .
+INFO [2026-12-09 12:03:58]     (2) expressions -> expressions . expression
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 15
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 5
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (8) expression -> emphboldgroup .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 8 (expression -> emphboldgroup .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 6
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (12) expression -> lbreak .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 12 (expression -> lbreak .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (7) lbreak -> LBREAK .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 7 (lbreak -> LBREAK .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 8
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> BOLD . expression BOLD
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 16
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 9
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (10) expression -> emphgroup .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 10 (expression -> emphgroup .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 10
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (11) expression -> text .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 11 (expression -> text .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 11
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (6) text -> TEXT .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 6 (text -> TEXT .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 12
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> EMPHBOLD . expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (8) expression -> . emphboldgroup
+INFO [2026-12-09 12:03:58]     (9) expression -> . boldgroup
+INFO [2026-12-09 12:03:58]     (10) expression -> . emphgroup
+INFO [2026-12-09 12:03:58]     (11) expression -> . text
+INFO [2026-12-09 12:03:58]     (12) expression -> . lbreak
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> . EMPHBOLD expression EMPHBOLD
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> . BOLD expression BOLD
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> . EMPH expression EMPH
+INFO [2026-12-09 12:03:58]     (6) text -> . TEXT
+INFO [2026-12-09 12:03:58]     (7) lbreak -> . LBREAK
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 12
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 8
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 2
+INFO [2026-12-09 12:03:58]     TEXT            shift and go to state 11
+INFO [2026-12-09 12:03:58]     LBREAK          shift and go to state 7
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     expression                     shift and go to state 17
+INFO [2026-12-09 12:03:58]     emphboldgroup                  shift and go to state 5
+INFO [2026-12-09 12:03:58]     lbreak                         shift and go to state 6
+INFO [2026-12-09 12:03:58]     emphgroup                      shift and go to state 9
+INFO [2026-12-09 12:03:58]     text                           shift and go to state 10
+INFO [2026-12-09 12:03:58]     boldgroup                      shift and go to state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 13
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (9) expression -> boldgroup .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 9 (expression -> boldgroup .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 14
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> EMPH expression . EMPH
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            shift and go to state 18
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 15
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (2) expressions -> expressions expression .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 2 (expressions -> expressions expression .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 16
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> BOLD expression . BOLD
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     BOLD            shift and go to state 19
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 17
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> EMPHBOLD expression . EMPHBOLD
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        shift and go to state 20
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 18
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (5) emphgroup -> EMPH expression EMPH .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 5 (emphgroup -> EMPH expression EMPH .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 19
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (4) boldgroup -> BOLD expression BOLD .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 4 (boldgroup -> BOLD expression BOLD .)
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58] state 20
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     (3) emphboldgroup -> EMPHBOLD expression EMPHBOLD .
+INFO [2026-12-09 12:03:58] 
+INFO [2026-12-09 12:03:58]     EMPHBOLD        reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     BOLD            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     EMPH            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     TEXT            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     LBREAK          reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58]     $end            reduce using rule 3 (emphboldgroup -> EMPHBOLD expression EMPHBOLD .)
+INFO [2026-12-09 12:03:58] 

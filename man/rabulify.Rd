@@ -17,7 +17,9 @@ rabulify(
   colaligns = NULL,
   gridmode = "academicgrid",
   number_label = "",
-  compat_cell_md_parsing = F
+  compat_cell_md_parsing = F,
+  grid_vspec = NULL,
+  grid_hspec = NULL
 )
 }
 \description{

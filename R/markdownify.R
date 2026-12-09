@@ -392,7 +392,7 @@ markdownify = function(src_docx, doc_folder, working_folder = ".",
 \\begin{enquote}{\\textit{" %+% text %+%"}}
 \\phantom{}
 \\end{enquote}
-\\hspace{-10.5pt}" %+% source %+% "
+\\hspace{-4.5pt}" %+% source %+% "
 \\end{displayquote}
 \\vspace{-1mm}
 \\
