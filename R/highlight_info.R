@@ -17,3 +17,8 @@ hgl_note = function(text){
 
   cat("NOTE:", crayon::cyan(crayon::italic(text)), "\n")
 }
+
+hgl_info = function(text){
+
+  cat(crayon::cyan(crayon::italic(text)), "\n")
+}
