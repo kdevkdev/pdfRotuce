@@ -306,10 +306,10 @@ $endif$
 $for(abstracts.mainlang.parts)$
 <p><b>$abstracts.mainlang.parts.title$</b> $abstracts.mainlang.parts.text$</b>	
 $endfor$
-$if(keywords)$
+$if(abstracts.mainlang.keywords)$
 <br>
 <p style="display:inline;">
-<b>$string_keywords_heading$</b> $for(keywords)$$keywords$$sep$, $endfor$
+<b>$abstracts.mainlang.string_keywords_heading$</b> $abstracts.mainlang.keywords$
 </p>
 $endif$
 </div>
