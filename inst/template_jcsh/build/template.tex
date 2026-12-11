@@ -274,10 +274,11 @@ $endif$
 $for(abstracts.mainlang.parts)$
 {\bfseries $abstracts.mainlang.parts.title$} $abstracts.mainlang.parts.text$ $sep$\\
 $endfor$
-$if(keywords)$\\
+$if(abstracts.mainlang.keywords)$\\
 \\
 \noindent
-{\fontsize{10}{12}\selectfont\setstretch{1.14}{\bfseries\color{color1}$string_keywords_heading$} $for(keywords)$$keywords$$sep$, $endfor$}$endif$
+{\fontsize{10}{12}\selectfont\setstretch{1.14}{\bfseries\color{color1}$abstracts.mainlang.string_keywords_heading$} $abstracts.mainlang.keywords$}
+$endif$
 \end{abstract}
 $endif$
 

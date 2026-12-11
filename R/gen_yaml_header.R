@@ -70,6 +70,7 @@ gen_yaml_header = function(md, reference_parsing = T){
   yml_data$string_articlehistory              = md$string_articlehistory
   yml_data$string_keywords_heading            = md$string_keywords_heading
   yml_data$string_keywords_spanish            = md$string_keywords_spanish
+  yml_data$string_keywords_english            = md$string_keywords_english
   yml_data$string_multilang_abstract_title    = md$string_multilang_abstract_title
   yml_data$string_bibliography_title          = md$string_bibliography_title
   yml_data$string_declarations_title          = md$string_declarations_title
@@ -85,11 +86,12 @@ gen_yaml_header = function(md, reference_parsing = T){
   }
 
   # check fore additional keywords
-  sidelang_keywords_names = grep("keywords_", names(md$attributes), value = T)
-
-  for(cn in sidelang_keywords_names){
-    yml_data[[cn]] = md$attributes[[cn]]
-  }
+  # sidelang_keywords_names = grep("keywords_", names(md$attributes), value = T)
+  #
+  # browser()
+  # for(cn in sidelang_keywords_names){
+  #   yml_data[[cn]] = md$attributes[[cn]]
+  # }
 
   # remove abstract again if 'has_abstract' has been specified or if mainlang not defined
   if((!is.null(yml_data$has_abstract) && yml_data$has_abstract == "no") || is.null(yml_data$abstracts$mainlang)){

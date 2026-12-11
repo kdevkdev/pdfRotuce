@@ -474,25 +474,28 @@ markdownify = function(src_docx, doc_folder, working_folder = ".",
     for(k in 1:NROW(matches)){
 
       cmatch = matches[k]
-      # get label from entire match
-      clabel = stringr::str_match(cmatch, pattern = "\\\\========protectedat========ref\\(([a-zA-Z0-9:]{1,})\\)")[1,2]
 
-      # look for label
-      hits = d_labels[ label == clabel]
+      if(!is.na(cmatch)){ # do nothing if NA - leave replacement as ''
 
-      # we get the original string index of 'x' in fig_labels as name
-      # and the index s value
-      if(NROW(hits) ==0){
-        hgl_warn("Cross-referencing, no item with this label found: "%+% clabel  )
-        replacement = ""
-      } else if (NROW(hits) > 1){
-        hgl_error("Cross-referencing, cross reference matching multiple target labels: "%+% clabel  )
-      } else{
+          # get label from entire match
+        clabel = stringr::str_match(cmatch, pattern = "\\\\========protectedat========ref\\(([a-zA-Z0-9:]{1,})\\)")[1,2]
 
-        typestring = hits[, type]
-        if(hits[, type] == "fig") typestring  = "Figure"
+        # look for label
+        hits = d_labels[ label == clabel]
 
-        replacements[k] = paste0("[",hits[, counter],"](#",hits[, label],")")
+        # we get the original string index of 'x' in fig_labels as name
+        # and the index s value
+        if(NROW(hits) ==0){
+          hgl_warn("Cross-referencing, no item with this label found: "%+% clabel  )
+          replacement = ""
+        } else if (NROW(hits) > 1){
+          hgl_error("Cross-referencing, cross reference matching multiple target labels: "%+% clabel  )
+        } else{
+          typestring = hits[, type]
+          if(hits[, type] == "fig") typestring  = "Figure"
+
+          replacements[k] = paste0("[",hits[, counter],"](#",hits[, label],")")
+        }
       }
 
     }
@@ -650,6 +653,7 @@ markdownify = function(src_docx, doc_folder, working_folder = ".",
 
     if(file.exists(paste0(path_xml_filepack_dir, "/document.xml"))) hgl_error(paste0("Error in writing out JATS xml:  document.xml already exists in '", path_xml_filepack_dir,"'"))
     else write(xml_text, file = paste0(path_xml_filepack_dir, "/document.xml")) # overwrites if existing
+
 
     # copy all to output dir - trick - base R does not allow copying of *contents* of directories - copy as single directory to parent folder, and then rename
     file.copy(from = list.files(path = paste0(path_xml_filepack_dir), full.names = T), to = paste0(xml_outpath), recursive = T)

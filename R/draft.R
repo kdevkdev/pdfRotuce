@@ -43,6 +43,7 @@ draft <- function(folder, overwrite = "none", article_type = "article", template
   r = file.copy(from = paste0(template_path, "/build"), to = paste0(folder), recursive = T, overwrite = ow)
   r = file.copy(from = paste0(template_path, "/figures"), to = paste0(folder), recursive = T, overwrite = ow)
 
+
   # these we also need to rename
   r = file.copy(from = paste0(template_path, "/", "metadata_", article_type, ".csv"),  to = paste0(folder, "/metadata.csv"), overwrite = ow)
   r = file.copy(from = paste0(template_path, "/", "metadata0_periodical.csv"),  to = paste0(folder, "/metadata0_periodical.csv"), overwrite = ow)

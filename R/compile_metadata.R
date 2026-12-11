@@ -36,37 +36,11 @@ compile_metadata = function(doc_summar, doc_folder, meta_csv, reference_parsing)
     names(tvals) = pd_tab[[1]]
 
 
-    checkvec = c("volume", "issue", "string_volumeissue",
-                 "doi", "has_abstract", "article_type", "author_shortname", "string_corresponding", "string_contact",
-                 "string_responsibleeditor", "string_articleihstory", "string_keywords_heading",
-                 "string_spanish_keywords", "string_declarations_title","string_keywords_spanish",
-                 "string_multilang_abstract_title", "string_bibliography_title", "string_abstract_mainlang_title")
+    # copy and change to list
+    predef_meta = c(predef_meta , as.list(tvals))
 
-
-
-    # whitelist of values to copy
-    for(cn in checkvec){
-
-      if(!is.na(tvals[cn])){
-        predef_meta[[cn]] = tvals[cn]
-      }
-    }
 
     # copy over provided values, uppercase for article typer
-    # if(is.element("volume", names(tvals)))                    predef_meta$volume                    = tvals["volume"]                         else hgl_warn("'volume' missing in meta csv")
-    # if(is.element("issue",  names(tvals)))                    predef_meta$issue                     = tvals["issue"]                          else hgl_warn("'issue' missing in meta csv")
-    # if(is.element("string_volumeissue",  names(tvals)))       predef_meta$string_volumeissue        = tvals["string_volumeissue"]             else hgl_warn("'string_volumeissue' missing in meta csv")
-    # if(is.element("doi", names(tvals)))                       predef_meta$doi                       = tvals["doi"]                            else hgl_warn("'doi' missing in meta csv")
-    # if(is.element("has_abstract", names(tvals)))              predef_meta$has_abstract              = tvals["has_abstract"]                   else hgl_warn("'has_abstrat' missing in meta csv")
-
-    # if(is.element("author_shortname", names(tvals)))          predef_meta$author_shortname          = tvals["author_shortname"]               else hgl_warn("'author_shortname' missing in meta csv")
-    # if(is.element("string_corresponding", names(tvals)))      predef_meta$string_corresponding      = tvals["string_corresponding"]           else hgl_warn("'string_corresponding' missing in meta csv")
-    # if(is.element("string_contact", names(tvals)))            predef_meta$string_contact            = tvals["string_contact"]                 else hgl_warn("'string_contact missing in meta csv")
-    # if(is.element("string_responsibleeditor", names(tvals)))  predef_meta$string_responsibleeditor  = tvals["string_responsibleeditor"]       else hgl_warn("'string_responsibleeditor' missing in meta csv")
-    # if(is.element("string_articlehistory", names(tvals)))     predef_meta$string_articlehistory     = tvals["string_articlehistory"]          else hgl_warn("'string_articlehistory' missing in meta csv")
-    # if(is.element("string_keywords", names(tvals)))           predef_meta$string_keywords           = tvals["string_keywords"]                else hgl_warn("'string_keywords' missing in meta csv")
-    # if(is.element("string_articlehistory", names(tvals)))     predef_meta$string_articlehistory     = tvals["string_articlehistory"]          else hgl_warn("'string_articlehistory' missing in meta csv")
-    # if(is.element("string_keywords", names(tvals)))           predef_meta$string_keywords           = tvals["string_keywords"]                else hgl_warn("'string_keywords' missing in meta csv")
 
 
     # some more processing
@@ -95,30 +69,45 @@ compile_metadata = function(doc_summar, doc_folder, meta_csv, reference_parsing)
   # find all attrributes starting with keywords
   kw_names = stringr::str_extract_all(string = names(metadata$attributes), pattern = "^keywords.*") |> unlist()
 
+
+
+
+  # distribute keyworsd to abstracts
   for(ckwn in kw_names){
 
     ckws = metadata$attributes[[ckwn]]
 
-    # detect langague suffix after '_', or mainlangaugeS
-    if(ckwn == "keywords"){
-      clan = 'mainlang'
-      metadata$abstracts$mainlang$keywords = ckws
+    # detect langague suffix after '_'
+    clan = stringr::str_replace_all(string = ckwn, pattern = "keywords_", replacement = "")
+
+    # check if present - find index
+    targ_ind = sapply(metadata$abstracts$sidelangs, \(x) { x$lang== clan})
+
+    if(sum(targ_ind) ==1){
+
+      metadata$abstracts$sidelangs[[which(targ_ind)]]$keywords = ckws
+
     } else{
-      clan = stringr::str_replace_all(string = ckwn, pattern = "keywords_", replacement = "")
-
-      # check if present - find index
-      targ_ind = sapply(metadata$abstracts$sidelangs, \(x) { x$lang== clan})
-
-      if(sum(targ_ind) ==1){
-
-        metadata$abstracts$sidelangs[[which(targ_ind)]]$keywords = ckws
-
-      } else{
-        # if ever a template requires sidelang keywords without abstracts then att the sidelang abstract here and keywords after.
-        hgl_warn("'" %+% ckwn %+% "' keywords provided but no or more than one abstract for language '" %+% clan %+% "' present.")
-      }
+      # if ever a template requires sidelang keywords without abstracts then att the sidelang abstract here and keywords after.
+      hgl_warn("'" %+% ckwn %+% "' keywords provided but no or more than one abstract for language '" %+% clan %+% "' present.")
     }
+
   }
+
+
+# put hardcoded keywords heading
+
+  # go through abstracts and populate heading
+  for(ci in 1:length(metadata[["abstracts"]][["sidelangs"]])){
+    ca = metadata[["abstracts"]][["sidelangs"]][[ci]]
+    metadata[["abstracts"]][["sidelangs"]][[ci]][["string_keywords_heading"]]  =  metadata[["string_keywords_heading" %+% "_" %+% ca$lang]]
+  }
+
+  # put first abstract as mainlang abstract and remove from sidelangs
+  metadata[["abstracts"]][["mainlang"]] = metadata[["abstracts"]][["sidelangs"]][[1]]
+  metadata[["abstracts"]][["sidelangs"]][[1]] = NULL
+
+
 
   return(list(metadata =  metadata, doc_summar_wo_title_page = doc_summar[-title_page_inds,]
 ))

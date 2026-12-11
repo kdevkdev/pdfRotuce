@@ -4,6 +4,7 @@ parse_title_page = function(docdat){
 
 
 
+
   stopifnot("invalid docdata data frame" = NROW(docdat) > 0 )
 
 
@@ -37,7 +38,7 @@ parse_title_page = function(docdat){
     section_heading=tolower(trimws(cdat$text[1]))
     cur_abstract = list()
     # only allow certain languages. this check  may be removed or rethought in the future
-    if(section_heading %in%  c("abstract", "abstract_es", "abstract_som", "abstract_en")) # first is main abstract, then follows additional languages
+    if(section_heading %in%  c("abstract_es", "abstract_som", "abstract_en")) # first is main abstract, then follows additional languages
     {
       abdat = cdat[-1,] # without first row
       # check if we have a title
@@ -50,7 +51,6 @@ parse_title_page = function(docdat){
         abstract_title = ""
       }
 
-      #retlist[["abstracts"]][[langname]][["title"]] = abstract_title |> yml_qt()
       cur_abstract[["title"]] = abstract_title |> yml_qt()
 
       # anything left in abdat?
@@ -58,10 +58,9 @@ parse_title_page = function(docdat){
 
         # one paragraph corresponds to 1 part
         # we boldify some words by by putting them in title
-        #abdat$titles  = stringi::stri_match_first_regex(str = trimws(abdat$text), pattern = "^objective:|^methods:|^results:|^conclusion:", case_insensitive = T)
         abdat$titles  = stringi::stri_match_first_regex(str = trimws(abdat$text), pattern = "^\\w+:", case_insensitive = T)
 
-        #abdat$text = trimws(stringi::stri_replace_first_regex(str = trimws(abdat$text), pattern = "^objective:|^methods:|^results:|^conclusion:", replacement = "", case_insensitive = T)) # call a second time to replace
+        # call a second time to replace
         abdat$text = trimws(stringi::stri_replace_first_regex(str = trimws(abdat$text), pattern = "^\\w+:", replacement = "", case_insensitive = T)) # call a second time to replace
 
         # to avoid na
@@ -71,35 +70,29 @@ parse_title_page = function(docdat){
         tl = apply(MARGIN = 1, FUN =\(x) list(title = x[["titles"]] |> yml_qt(), text = x[['text']] |> yml_qt()), X = abdat, simplify = F)
         cur_abstract[["parts"]] = tl
 
+
       }else{
         cur_abstract[["parts"]] = ""
       }
 
-      # put in correct place in metadata
-      if(section_heading == "abstract"){
-        retlist[["abstracts"]][["mainlang"]] = cur_abstract
-      }
-      else{
 
-        # only keep langauge ending
-        langname = gsub("abstract_", replacement = "", x = section_heading)
-        cur_abstract$lang = langname |> yml_qt()
+      # only keep langauge ending
+      langname = gsub("abstract_", replacement = "", x = section_heading)
+      cur_abstract$lang = langname |> yml_qt()
+
+
+
+      # # put in correct place in metadata - first abstract is mainlang
+      # if(!is.null(retlist[["abstracts"]][["mainlang"]]))
+      # {
+      #   retlist[["abstracts"]][["mainlang"]] = cur_abstract
+      # } else {
+      # put all in sidelangs initially
 
         if(!is.list(retlist[["abstracts"]][["sidelangs"]])) retlist[["abstracts"]][["sidelangs"]] = list()
-
-        # put hardcoded keywords heading
-        if(langname == "es") cur_abstract$string_keywords_heading = "Palabras clave:" |> yml_qt()
-        else if(langname == "en") cur_abstract$string_keywords_heading = "Keywords:"|> yml_qt()
-        else if(langname == "som") cur_abstract$string_keywords_heading = "??:"|> yml_qt()
-
-
         csll = length(retlist[["abstracts"]][["sidelangs"]])
         retlist[["abstracts"]][["sidelangs"]][[csll+1]] = cur_abstract
-
-
-      }
-
-
+      #}
 
     }
     else if(section_heading == "metadata"){

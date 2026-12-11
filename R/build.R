@@ -46,9 +46,16 @@ build <- function(folder, src = "manuscript.docx", meta_csv = "metadata.csv", re
   }
 
 
+
+
   # if successfull in writing file
   if(file.exists(rmd_outfile))
   {
+    #####################################
+    #### render html and pdf   ##########
+    #####################################
+
+
     # save old option and set new
     bckp_tinytexclean <- options(tinytex.clean = FALSE)
     # try to rendr
@@ -71,6 +78,9 @@ build <- function(folder, src = "manuscript.docx", meta_csv = "metadata.csv", re
       respath_html = rmarkdown::render(input = rmd_outfile, output_dir = build_path, output_format = bookdown_frmt)
     }
 
+    #####################################
+    #### copy to output folder ##########
+    #####################################
     if(!is.null(respath_pdf) &&  file.exists(pdf_outfile) && "pdf" %in% outformats){
 
       file.copy(from = pdf_outfile, to = pdf_outfileO, overwrite = T)
@@ -84,7 +94,6 @@ build <- function(folder, src = "manuscript.docx", meta_csv = "metadata.csv", re
       hgl_warn("No PDF output file found, could not copy to out directory")
     }
 
-
     if(!is.null(respath_html) &&  file.exists(html_outfile) && "html" %in% outformats){
 
       file.copy(from = html_outfile, to = html_outfileO, overwrite = T)
@@ -94,14 +103,25 @@ build <- function(folder, src = "manuscript.docx", meta_csv = "metadata.csv", re
       hgl_warn("No HTML output file found, could not copy to out directory")
     }
 
+    ## xml ##
+    # works different in that the xml related files are created by markdownify() and not by a rmarkdown::render function
+    path_xml_filepack_dir = paste0(build_path, "/jats_xml_filepacking")
+
+    if(!file.exists(paste0(path_xml_filepack_dir, "/document.xml"))) hgl_error(paste0("Error  upon copying JATS xml to out folder:  document.xml does not exists in '", path_xml_filepack_dir,"'"))
+
+    # copy all to output dir - trick - base R does not allow copying of *contents* of directories - copy as single directory to parent folder, and then rename
+    file.copy(from = list.files(path = paste0(path_xml_filepack_dir), full.names = T), to = paste0(xml_outpathO), recursive = T)
+
+    # attempt to create zip of contents
+    zip::zip(zipfile = paste0(xml_outpathO, "/document.zip"), files = list.files(xml_outpathO, full.names= TRUE), mode = "cherry-pick")
+
+
 
     # create build info file  wihth some useful information inside
     buildinfofilename = paste0(out_path, "/build.info")
 
     binfodata = data.table(matrix(data = c("date build: ", format(Sys.time(), "%d %B, %Y - %H:%M:%S"),
                                "package_version: ",  getNamespaceVersion("pdfRotuce"),
-                               "respath_html", respath_html,
-                               "respath_pdf",  respath_pdf,
                                "outformats", paste(outformats, sep = ",")),
                       ncol = 2, byrow=T))
 

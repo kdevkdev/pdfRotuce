@@ -9,9 +9,9 @@ article_type,Original research,"Article type for title page. One of Original res
 has_abstract,yes,Whether the article is supposed to have an abstract,,
 string_corresponding,Corresponding author,Text after * that indicates the corresponding author - *text:xx@gmail.com,,
 string_bibliography_title,References, Heading of bibliography,,
-string_multilang_abstract_title,Abstract in Spanish, Heading of side language(s)s abstracts,,
-string_keywords_spanish,Palabras clave, Heading for spanish keywords,,
-string_keywords_heading,Keywords:, Heading for mainlang keywords,,
+string_multilang_abstract_title,Abstract in Spanish, Heading of side language(s)s abstract section
+string_keywords_heading_en,Keywords:, Heading for english keywords
+string_keywords_heading_es,Palabras clave:, Heading for spanishkeywords
 string_declarations_title,Declarations, Heaing for declarations and statement section,,
 string_abstract_mainlang_title,ABSTRACT, Heading for mainlang absract
 author_shortname,Muller et al., Author shortname that is used for example for the pageheader,,

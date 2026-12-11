@@ -20,5 +20,9 @@ hgl_note = function(text){
 
 hgl_info = function(text){
 
-  cat(crayon::cyan(crayon::italic(text)), "\n")
+  cat(crayon::silver((text)), "\n")
+}
+hgl_pass = function(text){
+
+  cat(crayon::green("PASS:"), crayon::silver(crayon::italic(text)), "\n")
 }
