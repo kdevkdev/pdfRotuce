@@ -6,6 +6,7 @@ issue,1,Issue
 string_volumeissue,"2025, VOL. 1","String for the title page top header – can be set to any string, e.g. for special issues"
 doi,https://doi.org/10.1000/182,DOI
 article_type,Editorial,"Article type for title page. One of Original research, Review, Comment ..."
+author_shortname,Muller et al., Author shortname that is used for example for the pageheader
 has_abstract,yes,Whether the article is supposed to have an abstract
 string_corresponding,Contact,Text after * that indicates the corresponding author - *text:xx@gmail.com
 string_bibliography_title,References, Heading of bibliography
@@ -14,4 +15,9 @@ string_keywords_heading_en,Keywords:, Heading for englishkeywords
 string_keywords_heading_es,Palabras clave:, Heading for spanidh keywords
 string_declarations_title,Declarations, Heading for declarations and statement section
 string_abstract_mainlang_title,ABSTRACT, Heading for mainlang absract
-author_shortname,Muller et al., Author shortname that is used for example for the pageheader
+string_abstracthint_p1,"Abstract in", First part of string for sidelanguage abstract hint 'Abstract in English and Spansh at the ned of the article'
+string_abstracthint_p2,"at the end of the article.", Second part of string for sidelang abstractd hint
+string_listlast_and,"and", Sepeartoar word for two items of a list - used or abstract hint
+string_langname_es,Español,Spanish language name
+string_langname_en,English,English language name
+string_langname_som,Somali,Somali language name
