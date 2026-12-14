@@ -107,7 +107,25 @@ compile_metadata = function(doc_summar, doc_folder, meta_csv, reference_parsing)
   metadata[["abstracts"]][["mainlang"]] = metadata[["abstracts"]][["sidelangs"]][[1]]
   metadata[["abstracts"]][["sidelangs"]][[1]] = NULL
 
+  # now check if any additional language abstracts have been specified. If yes, generate a hint text to be place below the main abstract
+  abside_languages = sapply(metadata$abstracts$sidelangs, \(x) x$lang)
 
+  # also here manual list of langugeas
+  lang_propernames = c(es = metadata$string_langname_es, som = metadata$string_langname_som, en = metadata$string_langname_en)
+
+
+  # generate hint toext
+  if(length(abside_languages) > 0){
+
+    sepvec = rep(", ", length(abside_languages))
+    sepvec[length(sepvec)] = ""
+
+    if(length(sepvec) > 2)    sepvec[length(sepvec)-1] = ", " %+% metadata$string_listlast_and %+% " "
+    else if(length(sepvec)==2) sepvec[length(sepvec)-1] = " " %+% metadata$string_listlast_and %+% " "
+    metadata$abstract_sidelangs_hint = paste(metadata$string_abstracthint_p1,
+                                             paste(paste(lang_propernames[abside_languages], sepvec), collapse = ""),
+                                             metadata$string_abstracthint_p2)
+  }
 
   return(list(metadata =  metadata, doc_summar_wo_title_page = doc_summar[-title_page_inds,]
 ))
